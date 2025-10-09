@@ -1,0 +1,75 @@
+{
+  "name": "andy-gilbreath-resume",
+  "version": "1.0.0",
+  "description": "Interactive web resume for Andy Gilbreath - Senior Software Engineer & Security Architect",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 3000 -o",
+    "build": "npm run minify",
+    "minify": "npm run minify:html && npm run minify:css && npm run minify:js",
+    "minify:html": "html-minifier-terser --collapse-whitespace --remove-comments --remove-optional-tags --remove-redundant-attributes --remove-script-type-attrs --use-short-doctype --minify-css true --minify-js true index.html -o dist/index.html",
+    "minify:css": "cleancss -o dist/styles.css styles.css",
+    "minify:js": "terser script.js -o dist/script.js -c -m",
+    "validate": "html5validator --root .",
+    "lighthouse": "lhci autorun",
+    "test": "npm run validate && npm run lighthouse",
+    "deploy": "npm run build && gh-pages -d dist",
+    "dev": "npx live-server --port=3000 --open=/",
+    "format": "prettier --write '*.{html,css,js,json,md}'",
+    "lint:css": "stylelint '*.css'",
+    "lint:js": "eslint '*.js'",
+    "optimize:images": "imagemin '*.{jpg,png,gif,svg}' --out-dir=optimized-images",
+    "precommit": "npm run format && npm run test"
+  },
+  "keywords": [
+    "resume",
+    "portfolio",
+    "web-development",
+    "responsive-design",
+    "github-pages",
+    "ci-cd",
+    "andy-gilbreath",
+    "software-engineer",
+    "security-architect",
+    "genai"
+  ],
+  "author": {
+    "name": "Andy Gilbreath",
+    "email": "andy.gilbreath@gmail.com",
+    "url": "https://github.com/YOUR_USERNAME/resume"
+  },
+  "license": "MIT",
+  "homepage": "https://YOUR_USERNAME.github.io/resume/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_USERNAME/resume.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_USERNAME/resume/issues"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.12.0",
+    "clean-css-cli": "^5.6.2",
+    "eslint": "^8.57.0",
+    "gh-pages": "^6.1.1",
+    "html-minifier-terser": "^7.2.0",
+    "html5validator": "^0.4.2",
+    "http-server": "^14.1.1",
+    "imagemin": "^8.0.1",
+    "imagemin-cli": "^8.0.0",
+    "live-server": "^1.2.2",
+    "prettier": "^3.2.5",
+    "stylelint": "^16.2.1",
+    "terser": "^5.28.1"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}

@@ -1,0 +1,205 @@
+
+E-MAIL ANDY.GILBREATH@GMAIL.COM
+ANDY GILBREATH
+SUMMARY
+
+Over 20+ years of delivering secure cloud, platform and application solutions. Technical depth in systems, architecture, engineering, security and development. Strong experience in leading large programs and projects. Recent focus on enabling enterprise adoption of Generative AI: evaluating LLM/agentic tooling. Experienced in threat modeling, application security, developer platform security, DevOps, and secure AI enablement.
+
+CORE COMPETENCIES
+
+•	GenAI: Developer AI Tooling and enablement
+•	Architecture & DevSecOps: Reference architectures, microservices, Kubernetes/Docker, CI/CD policy enforcement, binary authorization
+•	Application Security: Threat Modeling, vulnerability management, security code scans, DAST, SAST, IAST
+•	Governance & Compliance: Audit logging, RBAC, DLP
+•	Security Protocols: OAuth, OIDC, Mutual TLS, SAML 
+•	Leadership & Enablement: Program and technical lead for enterprise initiatives, developer enablement, white papers and training
+
+TECHNICAL SKILLS
+
+•	Cloud & GenAI: OpenAI, Amazon Bedrock, Anthropic
+•	Tools: OpenAI SDK, Amazon Strands, GitHub Copilot
+•	Security & Observability: IAM, RBAC, KMS, DLP, audit logging, threat modeling
+•	Infra & DevOps: Kubernetes, Docker, Terraform, Ansible, GitHub Actions, Harness, Artifactory, Harbor
+•	Languages: Python, Java, Bash, JavaScript, TypeScript, Gosu, Go, C, SQL, Perl
+•	Certifications: CKAD (Certified Kubernetes Application Developer)
+
+WORK EXPERIENCE
+9/16/2024-Present Nationwide – Security and Infrastructure – Remote
+Senior Consultant – Software Engineer
+•	Led an evaluation of agentic developer tooling with several solutions such as Cline, GitHub Copilot, Cursor
+•	Overall technical lead for all development lines for our Developer Experience and Platform
+•	Led technical specifications and architecture for move to GitHub SaaS
+•	Ongoing evaluations of AI capabilities such as agentic workflows, Model Context Protocol, Agent to Agent Protocol, autonomous agents. 
+•	Active enterprise evaluations of AI products and trials such as BrowserUse and OpenHands using AWS Bedrock as the model provider.  
+•	Active in decisions about MCP enablement, threat modeling and mitigations. 
+•	Evangelist for GitHub Copilot usage across the enterprise and best practices.
+
+
+
+1/15/2021-9/16/2024 Nationwide – Security and Infrastructure – Remote
+Principal Security Engineer
+•	Product owner for an internally developed binary authorization tool. 
+•	Led several Enterprise Level Projects from a lead and technical perspective. 
+•	Evaluated and chose multiple vendor security options. 
+•	Presentations multiple times to developers for security best practices and security solutions. 
+•	Contributed to multiple Inner sourced repositories including our Software Engineering Environments, common Enterprise CI Tasks and Shared Enterprise Docker Images. 
+•	Heavily influenced our organization model as we were just getting established. 
+•	Developed and refactored applications, CI pipelines, CD pipelines for various solutions. 
+•	Mentoring our newly established development line on industry best development practices.
+•	Research into multiple security vulnerabilities and recommended solutions.
+•	Influenced and partnered with multiple organizations for us to lead the evaluation and implementation of GitHub CoPilot for developers. 
+•	Consolidation and standardization of application security tooling.
+•	Authored several White Papers to influence changes at the Enterprise level. 
+2/1/2018 – 1/15/2021 Nationwide – Software Development Services    Columbus, OH
+Consultant, IT App Development
+•	Embedded into NF Speed Line (A development line) to make Nationwide Financial 40% faster
+•	Embedded into first Cloud Dojos for migrating applications to the cloud and overall uplift of the team.
+•	Created a demo for how to do proper OIDC with Angular and JavaScript
+•	Consulting with development lines for OAuth Flows with APIs
+•	Member of the API Security Working Team
+•	Planned for 2018 Code Camp – Training for 100+ developers. 
+•	Presented at TechCon - IoT at Nationwide’s internal developer conference
+•	Guest on both KISS Broadcast (Internal IT broadcast) and CodeCast (Internal podcast show) Both shows focused on developer engineering. 
+•	Co-anchored Cloud Dojo (Instructor led teaching for capability uplift for a whole development line in one month)
+•	Continued consulting for team uplift and migration to cloud.
+•	Leading PLS/PLT Mindset shift to DevOps
+
+4/2/2012 – 2/1/2018    Nationwide - Enterprise CTO    Columbus, OH
+Consultant, IT Architecture
+Project Architect – Nationwide Financial – IPS, Large Tier 1 Program 
+•	Project architect for several projects in IPS
+•	Architect for large tier 1 program overseeing several projects
+•	Contributor to training material for Single Page Web Architecture and APIs
+•	Volunteering at local middle school to teach students mobile development
+
+Program Architect – Digital Capability Program
+•	Program architect for Digital Capability Program consisting of multiple projects
+	Accountable for various solution architectures for projects within the program.
+	Collaboration architects from multiple areas to identify impacted areas and overall solution. 
+	Provided technical leadership throughout the Digital Capability Program
+	Resolved multiple conflicts throughout the program 
+	Involved in planning efforts for the program. Including architecture approaches and identifying downstream dependencies, reducing technical debt and enabling Goal State Architecture's 
+	Involvement with Architecture for delivery of projects using API's, REST, SPA. Including research into security changes necessary.
+	Involved in establishing Enterprise Standards for several IT Capabilities
+	Lead interviews with various project architect candidates
+
+R&D/Other Involvement 
+•	Enterprise Mobile Domain Architect
+•	R&D on new technologies including Amazon Alexa, Push Notifications, Docker, IBM MobileFirst and Good Dynamics Integration.
+•	Part of the Digital R&D working team for identifying gaps within digital and researching potential solutions. 
+
+
+Program Architect – Digital Marketing
+•	Program architect for Digital Marketing Program which consisted of multiple projects
+	Reviewed and approved architecture solutions on the various projects within the program
+	Collaborated with various system architects and solution architects to establish several architecture solutions. 
+	Established a relationship with our business partners to ensure successful delivery of the projects within the program.  
+	Provided technical leadership throughout the Digital Marketing Program
+	Worked closely with security to ensure all solutions were following security standards. 
+	Resolved multiple conflicts throughout the program 
+	Participated in planning efforts and provided high level estimates and high-level solutions
+	Program interacted with several IT assets in various areas of the company and crossing multiple organizations
+Project Architect
+	Project architect for multiple projects involving cloud vendors and SaaS. 
+	Collaborated on the enterprise direction for mobile applications and mobile development. 
+	Project architect for enhancing a policy transfer application. Identified and addressed several performance issues with the current application as well as making the new enhancements. 
+	Project architect for a mobile application used for scheduling sessions at a conference. 
+	Provided solution architecture for IBM MobileFirst infrastructure. 
+	Participated on multiple teams to establish mobile standards for mobile security, mobile management, mobile testing, mobile development, push notification and SMS messaging. 
+	Defined SAML Solution for a project which involved single sign on to an external vendor. This involved creating a solution that would work with the RACF mainframe login. 
+	Project Architect for up to 7 projects
+	Identified system performance risks during a project and ways to enhance performance of the system.
+05/16/2011 – 4/2/2012    Nationwide - Finance IT    Columbus, OH
+Consultant, IT Architecture
+	System architect for up to 7 systems
+	Created a solution for meeting Service Level Agreements for RTO and RPO for our backend database by utilizing DataGuard.
+	Created a batch program for our new Data Relationship Management System to populate some legacy database tables. 
+	Set the direction for our application team to utilize Informatica and ETL rather than creating and maintaining their own batch scripts. 
+	Assisted in troubleshooting a networking issue which was preventing us from retiring old infrastructure environments saving the company a significant amount of money. 
+	Documented current state for our invoice imaging process (At least 8 different systems and 10+ servers) and performed a risk assessment which resulted in launching a new project.
+03/09/2009 - 05/16/2011    Nationwide - Nationwide Better Health    Columbus, OH
+Consultant, IT Architecture
+	Solution Architect for a scheduling system. This was an application like an appointment calendar that was developed using Groovy on Grails with an Oracle Backend. The application is deployed on a clustered WebSphere/IHS environment. 
+	Created a solution along with the SSO Engineer to provide SSO between different systems
+	Architect for 7+ systems
+	Stabilized several applications via troubleshooting and proper monitoring solutions
+	Worked with external vendors, primarily IBM and Oracle, to troubleshoot multiple performance issues with our applications.  
+	Integrated Tealeaf network monitoring with several applications
+	Migrated one system from WebSphere 5.1 to WebSphere 6.1
+	Updated several architectural/technical documents for various applications
+	Involved in multiple RCA discussions and assisting to find the root cause 
+	Provided road maps for multiple applications
+	Migrated application developers from Eclipse to use the enterprise standard RAD with integrated WebSphere.
+	Involved in troubleshooting network, firewall, server, infrastructure issues. 
+	Gathered data from Tealeaf and WebTrends to ensure that our performance tests were accurate.
+	Coordinated with our security teams to make sure that we fixed any vulnerability within our applications.
+	Coordinated with our infrastructure teams for software upgrades/enhancement and configuration of our environments.
+3/27/2006 - 03/09/2009    Nationwide - Corporate Applications    Columbus, OH
+Consultant, IT App Development
+	Tech/Team Lead for Associate Intranet App Portal
+	Coordinated with Offshore development team consisting of about 10 offshore developers and one on shore developer to move from WebSphere Portal Server to a custom J2EE application that uses Documentum for content management/publishing. 
+	Executed several code reviews on the code delivered by the offshore developers to ensure code quality.
+	Involved in performance testing new code base and ensuring that we met our service level agreements for concurrent users and response times. 
+	Modified portlet code to now run within the new custom J2EE Application.
+	Worked with infrastructure team to implement new infrastructure including firewall rules, server configurations and application deployments.
+	Utilized AJAX to deliver application content to multiple pages within the new custom J2EE application.
+	Implemented Desktop SSO for our application and SSO for multiple other applications using Cleartrust and SAML.
+	Architect for 2.0 project for Associate Intranet Portal. This involved working with a third-party vendor SiteBuilder which was built on top of Documentum and integrated with our custom J2EE Application. 
+	Provided architectural solution documentation for 2.0 project using ESDm Documentation. This included system diagrams, process flows, NFR’s and many technical documents. 
+	Led a team of developers for 2.0 project to not only enhance the code to work with Sitebuilder but to cleanup some of the code done by offshore developers. 
+	Worked with the business to prioritize incoming demand and to scope the level of effort for each request.
+5/23/2005 - 3/27/2006    Nationwide - NSC Web Engineering    Columbus, OH
+Consultant, Systems Engineer
+	Engineered new infrastructure solutions for several applications. 
+	Provided plans and procedures for decommissioning old infrastructure.
+	Engineered solution for new nationwide.com infrastructure using Documentum as a content management system.
+	Thoroughly performance tested several solutions using Loadrunner and working with the Load Testing Team.
+	Involved in multiple troubleshooting incidents for infrastructure.
+	Involved in testing and configuring newly deployed servers running on z/Linux. 
+	Coordinated deployment of new infrastructure, including assigning new ip’s, requesting firewall rules and coordinating the server builds with the appropriate teams.
+
+8/19/2002 - 5/23/2005    Nationwide - Corporate Applications    Columbus, OH
+Specialist, IT App Development
+	Technical lead for the Associate Portal
+	Installed/configured/troubleshooted our WebSphere Portal Server infrastructure. 
+	Configured Clustering for WebSphere Portal using CSS that pointed to two geo load balanced IHS servers that utilized the WebSphere HTTP Plugin for two geo load balanced WebSphere Application Servers running WebSphere Portal.
+	Designed themes, skins for WebSphere Portal.
+	Developed Portlets to run within WebSphere Portal using Java and WebSphere Application Developer as the IDE. 
+	Integrated employee search using an xml feed from our employee application.
+	Managed releases to production including the deployments of new code to production.
+	Involved in troubleshooting multiple issues and working with IBM support to get fixes.
+	Applied fixpacks and executed upgrades to WebSphere, IHS and WebSphere Portal Server.
+	Involved in writing Loadrunner scripts for performance testing. Executed performance tests for the Associate Portal using Loadrunner.
+	Integrated ldap authentication using eDirectory.
+	Developed an Active X component that would allow a user to stay logged in for a longer amount of time.
+	Worked with the business for discussions on new enhancements/portlet applications and estimating the amount of effort.
+	Created several technical documents for the WebSphere Portal Server infrastructure and technical procedures.
+1999 – 8/19/2002    Advanced Programming Resources    Dublin, OH
+App Dev, Consultant - Nationwide
+	Developer for multiple lines of business. 
+	Technical lead for a multimedia storage application. The application was an ASP front end with a Microsoft SQL Server back end.
+	Developer for several other applications using Perl, Unix Shell Scripting, jsp development, asp.
+	Development using both Oracle and Microsoft SQL Server bake ends. 
+	Administrated several Unix and Windows Servers. 
+	Maintained/Administrated IIS, several other third-party components.
+	Attended several meetings with the business to discuss enhancements and delivered estimates on the level of effort.
+	Changed multiple applications from our enterprise RACF web login to the new enterprise eDirectory authentication
+
+
+
+CERTIFICATIONS
+
+2020       CKAD – Certified Kubernetes Application Developer	
+
+EDUCATION
+
+1996 - 1998    Rhodes State College    Lima, OH
+
+Associate’s degree - Computer Information Systems with Multimedia Option	
+
+HOBBIES
+
+•	Creating a personal agent using OpenAI’s SDK with a Python backend and a React frontend.
+•	Home automation
+•	Raspberry Pi Clusters using k3s
+•	Pihole and other various media installations
