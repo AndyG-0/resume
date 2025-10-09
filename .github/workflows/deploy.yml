@@ -46,7 +46,7 @@ jobs:
             --remove-comments \
             --remove-optional-tags \
             --remove-redundant-attributes \
-            --remove-script-type-attrs \
+            --remove-script-type-attributes \
             --use-short-doctype \
             --minify-css true \
             --minify-js true \
@@ -70,14 +70,14 @@ jobs:
           # Create robots.txt
           echo "User-agent: *" > _site/robots.txt
           echo "Allow: /" >> _site/robots.txt
-          echo "Sitemap: https://YOUR_USERNAME.github.io/resume/sitemap.xml" >> _site/robots.txt
+          echo "Sitemap: https://AndyG-0.github.io/resume/sitemap.xml" >> _site/robots.txt
           
           # Create sitemap.xml
           cat > _site/sitemap.xml << 'EOF'
           <?xml version="1.0" encoding="UTF-8"?>
           <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
             <url>
-              <loc>https://YOUR_USERNAME.github.io/resume/</loc>
+              <loc>https://AndyG-0.github.io/resume/</loc>
               <lastmod>$(date +%Y-%m-%d)</lastmod>
               <changefreq>monthly</changefreq>
               <priority>1.0</priority>
