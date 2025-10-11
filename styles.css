@@ -355,10 +355,13 @@ a:hover {
     font-family: var(--font-family-mono);
     font-size: 0.875rem;
     line-height: 1.6;
+    text-align: left; /* Ensure proper code alignment */
 }
 
 .code-block {
     color: var(--gray-300);
+    white-space: pre; /* Preserve whitespace and indentation */
+    text-align: left; /* Ensure left alignment regardless of parent */
 }
 
 .code-comment { color: #6b7280; }
@@ -1057,6 +1060,11 @@ section {
         margin: 0 auto;
     }
     
+    /* Override center alignment for code editor content */
+    .code-editor .editor-content {
+        text-align: left;
+    }
+    
     .title-main {
         font-size: 3rem;
     }
@@ -1150,6 +1158,7 @@ section {
     .editor-content {
         padding: var(--spacing-md);
         font-size: 0.75rem;
+        text-align: left; /* Ensure left alignment for proper indentation */
     }
     
     .nav-menu {
@@ -1363,6 +1372,7 @@ section {
         font-size: 0.7rem;
         line-height: 1.4;
         overflow-x: auto;
+        text-align: left; /* Ensure left alignment for proper indentation */
     }
     
     .code-block {
@@ -1467,6 +1477,7 @@ section {
     .editor-content {
         padding: var(--spacing-xs);
         overflow-x: auto;
+        text-align: left; /* Ensure left alignment for proper indentation */
     }
     
     .code-block {
