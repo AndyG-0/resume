@@ -1,7 +1,7 @@
 {
   "name": "andy-gilbreath-resume",
   "version": "1.0.0",
-  "description": "Interactive web resume for Andy Gilbreath - Senior Software Engineer & Security Architect",
+  "description": "Interactive web resume for Andy Gilbreath - Software & AI Engineer",
   "main": "index.html",
   "scripts": {
     "start": "npx http-server -p 3000 -o",
@@ -30,7 +30,7 @@
     "ci-cd",
     "andy-gilbreath",
     "software-engineer",
-    "security-architect",
+    "ai-engineer",
     "genai"
   ],
   "author": {

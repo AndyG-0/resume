@@ -649,11 +649,6 @@ section {
     transform: translateY(-2px);
 }
 
-.skill-item.featured {
-    background: var(--primary-color);
-    color: var(--white);
-}
-
 .certifications {
     background: var(--white);
     padding: var(--spacing-xl);
@@ -817,6 +812,93 @@ section {
 
 .timeline-hidden.show {
     display: block;
+}
+
+/* Experience drill-downs */
+.job-details {
+    margin-bottom: var(--spacing-lg);
+}
+
+.job-details summary {
+    cursor: pointer;
+    color: var(--primary-color);
+    font-weight: 500;
+    font-size: 0.875rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.job-details summary:hover {
+    color: var(--primary-dark);
+}
+
+.job-details[open] summary {
+    margin-bottom: var(--spacing-sm);
+}
+
+.job-details h5 {
+    color: var(--gray-700);
+    font-size: 0.9rem;
+    margin: var(--spacing-md) 0 var(--spacing-sm);
+}
+
+.job-details .achievements {
+    margin-bottom: var(--spacing-md);
+}
+
+/* Projects Section */
+.projects {
+    background: var(--white);
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.project-card {
+    background: var(--white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--gray-200);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.project-card p {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.project-card-minor {
+    background: transparent;
+    box-shadow: none;
+}
+
+.project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.project-link {
+    color: var(--gray-600);
+    font-size: 1.25rem;
+}
+
+.project-link:hover {
+    color: var(--primary-color);
+}
+
+.project-note {
+    color: var(--gray-500);
+    font-size: 0.75rem;
+    font-style: italic;
 }
 
 /* Education Section */

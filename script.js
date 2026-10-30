@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initNavigation();
     initSkillFilters();
     initExperienceToggle();
+    initEarlierExperience();
     initAnimations();
     initScrollEffects();
     initBackToTop();
@@ -109,7 +110,7 @@ function initSkillFilters() {
             
             // Filter skills
             skillCategories.forEach(category => {
-                if (filter === 'all' || category.classList.contains(filter)) {
+                if (filter === 'all' || category.dataset.category === filter) {
                     category.style.display = 'block';
                     setTimeout(() => {
                         category.classList.add('visible');
@@ -144,6 +145,21 @@ function initExperienceToggle() {
                 this.textContent = 'Hide Details';
             }
         });
+    });
+}
+
+// Show/hide earlier experience
+function initEarlierExperience() {
+    const button = document.getElementById('showMoreExperience');
+    const earlier = document.getElementById('earlierExperience');
+    if (!button || !earlier) return;
+    
+    button.addEventListener('click', function() {
+        const isExpanded = earlier.classList.toggle('show');
+        this.setAttribute('aria-expanded', String(isExpanded));
+        this.innerHTML = isExpanded
+            ? '<i class="fas fa-chevron-up"></i> Hide Earlier Experience'
+            : '<i class="fas fa-chevron-down"></i> Show Earlier Experience';
     });
 }
 
@@ -201,10 +217,10 @@ function initTypingEffect() {
     if (!typingElement) return;
     
     const texts = [
-        'Senior Software Engineer',
-        'Security Architect', 
-        'GenAI Specialist',
-        'Cloud Solutions Expert'
+        'Software & AI Engineer',
+        'Agentic AI & Developer Tooling',
+        'Developer Platform Technical Lead',
+        'Solution & Program Architect'
     ];
     
     let textIndex = 0;

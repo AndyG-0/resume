@@ -72,3 +72,5 @@ test.js
 *_test.*
 *_broken.*
 script*.backup
+
+.local-context
