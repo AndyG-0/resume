@@ -1,0 +1,164 @@
+// Read-only smoke tests for the resume site: it loads, its sections render, its links and images work, it prints,
+// and it fits a phone screen. Every test also fails on console errors, page errors or broken same-origin requests.
+const { test, expect } = require('./fixtures');
+
+const SECTIONS = [
+  { id: 'about', heading: 'About Me' },
+  { id: 'skills', heading: 'Technical Skills' },
+  { id: 'experience', heading: 'Work Experience' },
+  { id: 'projects', heading: 'Projects' },
+  { id: 'education', heading: 'Education & Interests' },
+  { id: 'contact', heading: "Let's Connect" },
+];
+
+// The back-to-top button script.js creates (index.html has a second, static one with id="backToTop").
+const SCRIPT_BACK_TO_TOP = 'button.back-to-top:not(#backToTop)';
+
+async function open(page) {
+  const res = await page.goto('/');
+  expect(res, 'no response for /').not.toBeNull();
+  expect(res.status()).toBe(200);
+  await page.waitForLoadState('load');
+  return res;
+}
+
+test.afterEach(async ({ problems }) => {
+  expect(problems, 'console errors, page errors or failed requests').toEqual([]);
+});
+
+test('page loads and every section renders', async ({ page }) => {
+  await open(page);
+  await expect(page).toHaveTitle(/Andy Gilbreath/);
+  await expect(page.locator('#navbar')).toBeVisible();
+  await expect(page.locator('h1')).toContainText('Andy Gilbreath');
+  await expect(page.locator('#home')).toBeVisible();
+  for (const { id, heading } of SECTIONS) {
+    const section = page.locator(`section#${id}`);
+    await expect(section, `section #${id}`).toHaveCount(1);
+    await expect(section.locator('h2')).toHaveText(heading);
+  }
+  await expect(page.locator('.timeline-item').first()).toBeAttached();
+  await expect(page.locator('footer')).toBeAttached();
+});
+
+test('the CSS and JavaScript from this site load', async ({ page }) => {
+  await open(page);
+  // styles.css applied: the fixed navbar is styled by it, not by the browser default.
+  expect(await page.locator('#navbar').evaluate((el) => getComputedStyle(el).position)).toBe('fixed');
+  // script.js ran: it adds a back-to-top button on DOMContentLoaded (index.html also has a static #backToTop).
+  await expect(page.locator(SCRIPT_BACK_TO_TOP)).toHaveCount(1);
+});
+
+test('every in-page link points at an element that exists', async ({ page }) => {
+  await open(page);
+  const hrefs = await page.$$eval('a[href^="#"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
+  expect(hrefs.length).toBeGreaterThan(0);
+  for (const href of hrefs) {
+    expect(href.length, `bare "#" link`).toBeGreaterThan(1);
+    await expect(page.locator(`[id="${decodeURIComponent(href.slice(1))}"]`), `target of ${href}`).toHaveCount(1);
+  }
+});
+
+test('nav links scroll to their sections', async ({ page }) => {
+  await open(page);
+  for (const id of ['experience', 'contact', 'home']) {
+    await page.locator(`#nav-menu a[href="#${id}"]`).click();
+    await expect(page.locator(`section#${id}`)).toBeInViewport();
+  }
+});
+
+test('every same-origin link and asset answers 200', async ({ page, request, baseURL }) => {
+  await open(page);
+  const origin = new URL(baseURL).origin;
+  const urls = await page.evaluate(() => {
+    const out = [];
+    for (const el of document.querySelectorAll('a[href], link[href], script[src], img[src], source[src]')) {
+      const raw = el.getAttribute('href') ?? el.getAttribute('src');
+      if (!raw || raw.startsWith('#')) continue;
+      const url = new URL(raw, document.baseURI);
+      url.hash = '';
+      out.push(url.href);
+    }
+    return out;
+  });
+  const internal = [...new Set(urls.filter((u) => new URL(u).origin === origin))];
+  expect(internal.length, 'expected at least styles.css and script.js').toBeGreaterThanOrEqual(2);
+  for (const url of internal) {
+    const res = await request.get(url);
+    expect(res.status(), url).toBe(200);
+  }
+});
+
+test('no broken images', async ({ page }) => {
+  await open(page);
+  // Images can be lazy: scroll through the page so all of them are requested.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  });
+  const broken = await page.$$eval('img', async (imgs) => {
+    await Promise.all(imgs.map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))));
+    return imgs.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.currentSrc || img.src);
+  });
+  expect(broken).toEqual([]);
+});
+
+test('interactive bits work without errors', async ({ page }) => {
+  await open(page);
+  const filters = page.locator('.filter-btn');
+  if (await filters.count()) {
+    await filters.nth(1).click();
+    await expect(filters.nth(1)).toHaveClass(/active/);
+    await filters.first().click();
+  }
+  const more = page.locator('#showMoreExperience');
+  if (await more.count()) {
+    await more.click();
+    await expect(more).toHaveAttribute('aria-expanded', 'true');
+    await more.click();
+    await expect(more).toHaveAttribute('aria-expanded', 'false');
+  }
+  const toggle = page.locator('.toggle-details').first();
+  if (await toggle.count()) {
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  }
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.locator(SCRIPT_BACK_TO_TOP)).toHaveClass(/visible/);
+});
+
+test('print view renders', async ({ page }) => {
+  await open(page);
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('#navbar')).toBeHidden();
+  await expect(page.locator('h1')).toBeVisible();
+  for (const { id } of SECTIONS) await expect(page.locator(`section#${id} h2`)).toBeVisible();
+  const pdf = await page.pdf({ format: 'Letter', printBackground: true });
+  expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+  expect(pdf.length).toBeGreaterThan(20_000);
+});
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+
+  test('renders without horizontal overflow and the menu opens', async ({ page }) => {
+    await open(page);
+    await expect(page.locator('h1')).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, 'page is wider than the screen').toBeLessThanOrEqual(1);
+    for (const { id } of SECTIONS) {
+      const box = await page.locator(`section#${id}`).boundingBox();
+      expect(box.x, `#${id} starts off-screen`).toBeGreaterThanOrEqual(-1);
+      expect(box.x + box.width, `#${id} is wider than the screen`).toBeLessThanOrEqual(376);
+    }
+    const hamburger = page.locator('#hamburger');
+    await expect(hamburger).toBeVisible();
+    await hamburger.click();
+    await expect(page.locator('#nav-menu')).toHaveClass(/active/);
+    await page.locator('#nav-menu a[href="#projects"]').click();
+    await expect(page.locator('#nav-menu')).not.toHaveClass(/active/);
+    await expect(page.locator('section#projects')).toBeInViewport();
+  });
+});

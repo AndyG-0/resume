@@ -1,0 +1,31 @@
+# Preview stack for claude-queue: the production build of the site (root Dockerfile: `npm run build`, served by
+# non-root nginx on 8080) plus the Playwright smoke suite in e2e/. No published ports (the runner publishes the
+# [expose.*] port in preview.toml), no host paths, no secrets. The runner sets PREVIEW_ID, PREVIEW_PROFILE and
+# PREVIEW_URL_SITE; no other variables are allowed. Check it with claude-queue's scripts/preview-lint.py.
+x-podman:
+  in_pod: false
+
+services:
+  site:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    read_only: true
+    tmpfs:
+      - /tmp                      # nginx-unprivileged keeps its pid file and temp files here
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  # Only `compose run` for preview.toml's `e2e` command starts this (never `up`). It reaches the site the way a
+  # browser does, at the published URL.
+  e2e:
+    build:
+      context: ../e2e
+    profiles: ["e2e"]
+    user: pwuser
+    environment:
+      - BASE_URL=${PREVIEW_URL_SITE}

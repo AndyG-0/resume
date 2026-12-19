@@ -1,0 +1,7 @@
+.git
+.github
+.preview
+e2e
+node_modules
+dist
+_site
