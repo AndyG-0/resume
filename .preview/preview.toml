@@ -1,0 +1,15 @@
+# Preview contract for claude-queue: how a PR branch is started as a throwaway review copy on the homelab server.
+# The runner builds and starts .preview/compose.yaml, publishes each [expose.*] port on the server, waits for every
+# health_path to answer 2xx, links the `entry` service from the PR, then runs the e2e smoke suite against it.
+# Check it with claude-queue's scripts/preview-lint.py. See "Preview copies" in the README.
+
+entry = "site"
+startup_timeout_s = 240        # first build on an N100: npm install of three minifiers, the build, an nginx layer
+
+# Static site: no seed, no login, no [secrets].
+e2e = "e2e: npx playwright test"
+e2e_timeout_s = 300            # the suite takes well under a minute; the rest is headroom
+
+[expose.site]
+port = 8080
+health_path = "/"
