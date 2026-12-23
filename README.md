@@ -38,7 +38,7 @@ small end-to-end smoke suite against it. GitHub Pages deployment is unchanged. T
 Run the suite locally against a production build:
 
 ```bash
-mkdir -p dist && npm run build        # needs html-minifier-terser, clean-css-cli and terser (see Dockerfile)
+npm install && npm run build          # minified HTML, CSS and JS in dist/
 python3 -m http.server 8000 -d dist & # or ./dev.sh to test the unminified sources
 cd e2e && npm ci && npx playwright install chromium
 BASE_URL=http://localhost:8000 npx playwright test
