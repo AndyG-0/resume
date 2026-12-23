@@ -11,8 +11,8 @@ const SECTIONS = [
   { id: 'contact', heading: "Let's Connect" },
 ];
 
-// The back-to-top button script.js creates (index.html has a second, static one with id="backToTop").
-const SCRIPT_BACK_TO_TOP = 'button.back-to-top:not(#backToTop)';
+// The back-to-top button in index.html; script.js shows it once the page is scrolled.
+const BACK_TO_TOP = '#backToTop';
 
 async function open(page) {
   const res = await page.goto('/');
@@ -20,6 +20,18 @@ async function open(page) {
   expect(res.status()).toBe(200);
   await page.waitForLoadState('load');
   return res;
+}
+
+// Wait for running CSS transitions (the 0.6 s scroll-reveal fade) to finish, so computed opacity is final.
+async function settle(page) {
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a instanceof CSSTransition)
+        .map((a) => a.finished.catch(() => {})),
+    ),
+  );
 }
 
 test.afterEach(async ({ problems }) => {
@@ -45,8 +57,9 @@ test('the CSS and JavaScript from this site load', async ({ page }) => {
   await open(page);
   // styles.css applied: the fixed navbar is styled by it, not by the browser default.
   expect(await page.locator('#navbar').evaluate((el) => getComputedStyle(el).position)).toBe('fixed');
-  // script.js ran: it adds a back-to-top button on DOMContentLoaded (index.html also has a static #backToTop).
-  await expect(page.locator(SCRIPT_BACK_TO_TOP)).toHaveCount(1);
+  // script.js ran: on DOMContentLoaded it tags sections for the scroll-reveal animation.
+  await expect(page.locator('section.fade-in').first()).toBeAttached();
+  await expect(page.locator('button.back-to-top')).toHaveCount(1);
 });
 
 test('every in-page link points at an element that exists', async ({ page }) => {
@@ -134,7 +147,7 @@ test('interactive bits work without errors', async ({ page }) => {
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   }
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await expect(page.locator(SCRIPT_BACK_TO_TOP)).toHaveClass(/visible/);
+  await expect(page.locator(BACK_TO_TOP)).toHaveClass(/visible/);
 });
 
 test('print view renders', async ({ page }) => {
@@ -146,6 +159,37 @@ test('print view renders', async ({ page }) => {
   const pdf = await page.pdf({ format: 'Letter', printBackground: true });
   expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
   expect(pdf.length).toBeGreaterThan(20_000);
+});
+
+// Printing (or saving as PDF) without scrolling first must show the whole resume: no section left at opacity 0 by
+// the scroll-reveal animation, every earlier role shown, and every job's details expanded.
+test('print shows the whole resume without scrolling', async ({ page }) => {
+  await open(page);
+  await page.emulateMedia({ media: 'print' });
+  await settle(page);
+  const hidden = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('section h2, .timeline-item, .skill-item'))
+      .filter((el) => {
+        for (let n = el; n; n = n.parentElement) if (getComputedStyle(n).opacity !== '1') return true;
+        return false;
+      })
+      .map((el) => el.textContent.trim().slice(0, 40)),
+  );
+  expect(hidden, 'elements printed at opacity below 1').toEqual([]);
+  await expect(page.locator('#earlierExperience')).toBeVisible();
+  await expect(page.locator('#showMoreExperience')).toBeHidden();
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  expect(await page.locator('details.job-details:not([open])').count()).toBe(0);
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  expect(await page.locator('details.job-details[open]').count()).toBe(0);
+});
+
+test('reduced motion shows every section without scrolling', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page);
+  await settle(page);
+  const opacity = await page.locator('section#contact').evaluate((el) => getComputedStyle(el).opacity);
+  expect(opacity).toBe('1');
 });
 
 test.describe('on a phone', () => {

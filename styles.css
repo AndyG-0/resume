@@ -1170,9 +1170,11 @@ section {
   visibility: hidden;
   transition: all var(--transition-normal);
   z-index: 1000;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
 }
 
-.back-to-top.show {
+.back-to-top.visible {
   opacity: 1;
   visibility: visible;
 }
@@ -1703,13 +1705,43 @@ section {
   }
 }
 
-/* Print Styles */
+/* Reveal animations are skipped for reduced motion and in print. */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .slide-in-left,
+  .slide-in-right,
+  .scale-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Print Styles: the whole resume, every role, details expanded (script.js opens <details> on beforeprint). */
 @media print {
   .navbar,
   .back-to-top,
   .scroll-indicator,
   .hero-buttons,
-  .contact-cta .btn {
+  .contact-cta .btn,
+  .timeline-toggle {
+    display: none;
+  }
+
+  .fade-in,
+  .slide-in-left,
+  .slide-in-right,
+  .scale-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .timeline-hidden {
+    display: block;
+  }
+
+  .job-details summary {
     display: none;
   }
 

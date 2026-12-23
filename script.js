@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initBackToTop();
   initMobileMenu();
   initTypingEffect();
+  initPrintExpand();
 });
 
 // Navigation functionality
@@ -166,11 +167,8 @@ function initEarlierExperience() {
 
 // Back to top functionality
 function initBackToTop() {
-  const backToTopBtn = document.createElement('button');
-  backToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
-  backToTopBtn.className = 'back-to-top';
-  backToTopBtn.setAttribute('aria-label', 'Back to top');
-  document.body.appendChild(backToTopBtn);
+  const backToTopBtn = document.getElementById('backToTop');
+  if (!backToTopBtn) return;
 
   // Show/hide based on scroll position
   window.addEventListener('scroll', function () {
@@ -256,36 +254,16 @@ function initTypingEffect() {
   typeText();
 }
 
-// Add styles for back-to-top button
-const style = document.createElement('style');
-style.textContent = `
-    .back-to-top {
-        position: fixed;
-        bottom: 2rem;
-        right: 2rem;
-        background: var(--primary-color, #3b82f6);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        width: 50px;
-        height: 50px;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: all 0.3s ease;
-        z-index: 1000;
-        font-size: 1.2rem;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-    
-    .back-to-top.visible {
-        opacity: 1;
-        visibility: visible;
-    }
-    
-    .back-to-top:hover {
-        background: var(--primary-dark, #2563eb);
-        transform: translateY(-2px);
-    }
-`;
-document.head.appendChild(style);
+// Print the whole resume: open every collapsed <details> for printing, then put them back.
+function initPrintExpand() {
+  /** @type {HTMLDetailsElement[]} */
+  let opened = [];
+  window.addEventListener('beforeprint', () => {
+    opened = Array.from(document.querySelectorAll('details:not([open])'));
+    opened.forEach((d) => (d.open = true));
+  });
+  window.addEventListener('afterprint', () => {
+    opened.forEach((d) => (d.open = false));
+    opened = [];
+  });
+}
