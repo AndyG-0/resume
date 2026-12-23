@@ -3,7 +3,14 @@ import globals from 'globals';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['.local-context/', 'dist/', '_site/', '**/node_modules/', 'e2e/test-results/', 'e2e/playwright-report/']),
+  globalIgnores([
+    '.local-context/',
+    'dist/',
+    '_site/',
+    '**/node_modules/',
+    'e2e/test-results/',
+    'e2e/playwright-report/',
+  ]),
   js.configs.recommended,
   {
     files: ['script.js'],

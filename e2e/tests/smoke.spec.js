@@ -99,7 +99,15 @@ test('no broken images', async ({ page }) => {
     }
   });
   const broken = await page.$$eval('img', async (imgs) => {
-    await Promise.all(imgs.map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; }))));
+    await Promise.all(
+      imgs.map((img) =>
+        img.complete
+          ? null
+          : new Promise((r) => {
+              img.onload = img.onerror = r;
+            }),
+      ),
+    );
     return imgs.filter((img) => !img.complete || img.naturalWidth === 0).map((img) => img.currentSrc || img.src);
   });
   expect(broken).toEqual([]);
@@ -146,7 +154,9 @@ test.describe('on a phone', () => {
   test('renders without horizontal overflow and the menu opens', async ({ page }) => {
     await open(page);
     await expect(page.locator('h1')).toBeVisible();
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
     expect(overflow, 'page is wider than the screen').toBeLessThanOrEqual(1);
     for (const { id } of SECTIONS) {
       const box = await page.locator(`section#${id}`).boundingBox();
