@@ -83,7 +83,7 @@ function initAnimations() {
     
     // Add animation classes to other elements
     const skillItems = document.querySelectorAll('.skill-item');
-    skillItems.forEach((item, index) => {
+    skillItems.forEach((item) => {
         item.classList.add('fade-in');
     });
     
@@ -96,6 +96,7 @@ function initAnimations() {
 // Skills filter functionality
 function initSkillFilters() {
     const filterButtons = document.querySelectorAll('.filter-btn');
+    /** @type {NodeListOf<HTMLElement>} */
     const skillCategories = document.querySelectorAll('.skill-category');
     
     if (filterButtons.length === 0) return; // Exit if no filter buttons found
