@@ -4,7 +4,7 @@
 # Check it with claude-queue's scripts/preview-lint.py. See "Preview copies" in the README.
 
 entry = "site"
-startup_timeout_s = 240        # first build on an N100: npm install of three minifiers, the build, an nginx layer
+startup_timeout_s = 240        # first build on an N100: npm ci of the minifiers, the build, an nginx layer
 
 # Static site: no seed, no login, no [secrets].
 e2e = "e2e: npx playwright test"
