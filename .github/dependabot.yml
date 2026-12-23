@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-tools:
+        patterns: ['*']
+  - package-ecosystem: npm
+    directory: /e2e
+    schedule:
+      interval: weekly
+    # @playwright/test must match the image tag in e2e/Dockerfile: bump both together by hand.
+    ignore:
+      - dependency-name: '@playwright/test'
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+  - package-ecosystem: docker
+    directories: [/, /e2e]
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: mcr.microsoft.com/playwright
