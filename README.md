@@ -1,19 +1,31 @@
 # Resume
 
-Andy Gilbreath's personal resume site. Plain HTML, CSS, and JavaScript with no build step, hosted on GitHub Pages at https://AndyG-0.github.io/resume/.
+Andy Gilbreath's personal resume site. Plain HTML, CSS, and JavaScript, hosted on GitHub Pages at https://AndyG-0.github.io/resume/.
 
 ## Running locally
 
 ```bash
-./dev.sh        # serves on http://localhost:8000
+./dev.sh        # serves the unminified sources on http://localhost:8000 (same as npm start / npm run dev)
 ./dev.sh 3000   # or pick a port
 ```
 
 Requires Python 3.
 
+## Building
+
+```bash
+npm ci          # installs the pinned minifiers from package-lock.json (Node 18+)
+npm run build   # minified index.html, styles.css, script.js plus robots.txt and sitemap.xml in dist/
+npm test        # unit tests for scripts/seo-files.js
+```
+
+The sitemap's `<lastmod>` is the build date (UTC); set `SOURCE_DATE_EPOCH` to pin it. HTML validation uses the
+Python tool `html5validator` (`pip install html5validator && html5validator --root dist/`).
+
 ## Deployment
 
-Pushes to `main` deploy through the GitHub Actions workflow in `.github/workflows`.
+Pushes to `main` deploy through the GitHub Actions workflow in `.github/workflows`. That workflow still runs its own
+copy of the minify steps into `_site/` rather than `npm run build`; switching it over is a separate change.
 
 ## Preview copies
 
@@ -38,7 +50,7 @@ small end-to-end smoke suite against it. GitHub Pages deployment is unchanged. T
 Run the suite locally against a production build:
 
 ```bash
-mkdir -p dist && npm run build        # needs html-minifier-terser, clean-css-cli and terser (see Dockerfile)
+npm ci && npm run build
 python3 -m http.server 8000 -d dist & # or ./dev.sh to test the unminified sources
 cd e2e && npm ci && npx playwright install chromium
 BASE_URL=http://localhost:8000 npx playwright test
