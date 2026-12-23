@@ -11,6 +11,9 @@ Andy Gilbreath's personal resume site. Plain HTML, CSS, and JavaScript with no b
 
 Requires Python 3.
 
+`npm run validate` checks the HTML with html5validator, a Python tool that npm doesn't install:
+`pip install html5validator` first (it also needs Java).
+
 ## Deployment
 
 Pushes to `main` deploy through the GitHub Actions workflow in `.github/workflows`.
@@ -38,7 +41,7 @@ small end-to-end smoke suite against it. GitHub Pages deployment is unchanged. T
 Run the suite locally against a production build:
 
 ```bash
-mkdir -p dist && npm run build        # needs html-minifier-terser, clean-css-cli and terser (see Dockerfile)
+npm ci && npm run build               # minified HTML, CSS and JS in dist/
 python3 -m http.server 8000 -d dist & # or ./dev.sh to test the unminified sources
 cd e2e && npm ci && npx playwright install chromium
 BASE_URL=http://localhost:8000 npx playwright test

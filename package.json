@@ -5,6 +5,7 @@
   "main": "index.html",
   "scripts": {
     "start": "npx http-server -p 3000 -o",
+    "prebuild": "node -e \"require('fs').mkdirSync('dist', { recursive: true })\"",
     "build": "npm run minify",
     "minify": "npm run minify:html && npm run minify:css && npm run minify:js",
     "minify:html": "html-minifier-terser --collapse-whitespace --remove-comments --remove-optional-tags --remove-redundant-attributes --remove-script-type-attributes --use-short-doctype --minify-css true --minify-js true index.html -o dist/index.html",
@@ -53,7 +54,6 @@
     "eslint": "^8.57.0",
     "gh-pages": "^6.1.1",
     "html-minifier-terser": "^7.2.0",
-    "html5validator": "^0.4.2",
     "http-server": "^14.1.1",
     "imagemin": "^8.0.1",
     "imagemin-cli": "^8.0.0",
