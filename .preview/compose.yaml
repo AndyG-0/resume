@@ -12,9 +12,9 @@ services:
       dockerfile: Dockerfile
     read_only: true
     tmpfs:
-      - /tmp                      # nginx-unprivileged keeps its pid file and temp files here
+      - /tmp # nginx-unprivileged keeps its pid file and temp files here
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/']
       interval: 10s
       timeout: 5s
       retries: 3
@@ -25,7 +25,7 @@ services:
   e2e:
     build:
       context: ../e2e
-    profiles: ["e2e"]
+    profiles: ['e2e']
     user: pwuser
     environment:
       - BASE_URL=${PREVIEW_URL_SITE}

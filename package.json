@@ -1,25 +1,26 @@
 {
   "name": "andy-gilbreath-resume",
   "version": "1.0.0",
+  "private": true,
   "description": "Interactive web resume for Andy Gilbreath - Software & AI Engineer",
   "main": "index.html",
   "scripts": {
-    "start": "npx http-server -p 3000 -o",
-    "build": "npm run minify",
+    "start": "./dev.sh",
+    "dev": "./dev.sh",
+    "prebuild": "node -e \"require('fs').mkdirSync('dist', { recursive: true })\"",
+    "build": "npm run minify && node scripts/seo-files.js dist",
     "minify": "npm run minify:html && npm run minify:css && npm run minify:js",
     "minify:html": "html-minifier-terser --collapse-whitespace --remove-comments --remove-optional-tags --remove-redundant-attributes --remove-script-type-attributes --use-short-doctype --minify-css true --minify-js true index.html -o dist/index.html",
     "minify:css": "cleancss -o dist/styles.css styles.css",
     "minify:js": "terser script.js -o dist/script.js -c -m",
-    "validate": "html5validator --root .",
-    "lighthouse": "lhci autorun",
-    "test": "npm run validate && npm run lighthouse",
-    "deploy": "npm run build && gh-pages -d dist",
-    "dev": "npx live-server --port=3000 --open=/",
-    "format": "prettier --write '*.{html,css,js,json,md}'",
+    "test": "node --test scripts/seo-files.test.js",
+    "format": "prettier --write .",
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint .",
     "lint:css": "stylelint '*.css'",
-    "lint:js": "eslint '*.js'",
-    "optimize:images": "imagemin '*.{jpg,png,gif,svg}' --out-dir=optimized-images",
-    "precommit": "npm run format && npm run test"
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test"
   },
   "keywords": [
     "resume",
@@ -48,19 +49,17 @@
     "url": "https://github.com/AndyG-0/resume/issues"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.12.0",
-    "clean-css-cli": "^5.6.2",
-    "eslint": "^8.57.0",
-    "gh-pages": "^6.1.1",
-    "html-minifier-terser": "^7.2.0",
-    "html5validator": "^0.4.2",
-    "http-server": "^14.1.1",
-    "imagemin": "^8.0.1",
-    "imagemin-cli": "^8.0.0",
-    "live-server": "^1.2.2",
-    "prettier": "^3.2.5",
-    "stylelint": "^16.2.1",
-    "terser": "^5.28.1"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "clean-css-cli": "5.6.3",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "html-minifier-terser": "7.2.0",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.3.0",
+    "stylelint-config-standard": "^41.1.0",
+    "terser": "5.51.4",
+    "typescript": "^7.1.2"
   },
   "browserslist": [
     "> 1%",
@@ -69,7 +68,7 @@
     "not ie 11"
   ],
   "engines": {
-    "node": ">=16.0.0",
-    "npm": ">=8.0.0"
+    "node": ">=22.13.0",
+    "npm": ">=10"
   }
 }
