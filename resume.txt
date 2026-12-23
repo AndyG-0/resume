@@ -1,5 +1,6 @@
 
 E-MAIL ANDY.GILBREATH@GMAIL.COM
+LOCATION PHOENIX, AZ AREA - OPEN TO NEW OPPORTUNITIES
 ANDY GILBREATH
 SUMMARY
 
@@ -20,13 +21,13 @@ TECHNICAL SKILLS
 •	Engineering: FastAPI, React, SvelteKit, Node.js, Angular, REST APIs, microservices, SQL
 •	Platform & DevOps: Kubernetes, Docker, Ansible, GitHub Actions, Harness, Artifactory, Harbor
 •	Languages: Python, Java, Bash, JavaScript, TypeScript, Gosu, Go, C, SQL, Perl
-•	Security: Threat modeling, SAST/DAST/IAST, binary authorization, IAM, RBAC, KMS, DLP, audit logging
+•	Security: Threat modeling, SAST/DAST/IAST, binary authorization, IAM, RBAC, KMS, DLP, audit logging, OAuth, OIDC, mutual TLS, SAML
 •	Certifications: CKAD (Certified Kubernetes Application Developer)
 
 PROJECTS
 
-•	Tilora (open source): smart-display dashboard and home server; FastAPI plugin backend, provider-agnostic AI layer (Anthropic/OpenAI/Gemini), MCP tool-calling, SvelteKit frontend. https://github.com/AndyG-0/tilora
-•	HDHR Open (open source): self-hosted live TV guide, player and DVR server; multi-user roles, transcoding, CI with CodeQL. https://github.com/AndyG-0/hdhr-open
+•	Tilora (open source): smart-display dashboard and home server; FastAPI plugin backend, provider-agnostic AI layer (Anthropic/OpenAI/Gemini via LiteLLM), MCP tool-calling, scheduled AI briefings, SvelteKit frontend, Docker Compose and systemd deployment. https://github.com/AndyG-0/tilora
+•	HDHR Open (open source): self-hosted live TV guide, player and DVR server for HDHomeRun tuners; Python, Docker, multi-user roles, hardware-accelerated transcoding, CI with CodeQL, multi-language interface. https://github.com/AndyG-0/hdhr-open
 •	Personal AI agent (private): OpenAI SDK, Python backend, React frontend
 
 WORK EXPERIENCE
