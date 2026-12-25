@@ -3,13 +3,11 @@ document.addEventListener('DOMContentLoaded', function () {
   // Initialize all features in proper order
   initNavigation();
   initSkillFilters();
-  initExperienceToggle();
   initEarlierExperience();
   initAnimations();
   initScrollEffects();
   initBackToTop();
   initMobileMenu();
-  initTypingEffect();
   initPrintExpand();
 });
 
@@ -60,8 +58,8 @@ function initScrollEffects() {
     });
   }, observerOptions);
 
-  // Observe all elements with animation classes
-  const animatedElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in');
+  // Observe all elements with the scroll-reveal class
+  const animatedElements = document.querySelectorAll('.fade-in');
   animatedElements.forEach((el) => observer.observe(el));
 }
 
@@ -86,11 +84,6 @@ function initAnimations() {
   const skillItems = document.querySelectorAll('.skill-item');
   skillItems.forEach((item) => {
     item.classList.add('fade-in');
-  });
-
-  const experienceItems = document.querySelectorAll('.experience-item');
-  experienceItems.forEach((item) => {
-    item.classList.add('slide-in-left');
   });
 }
 
@@ -124,28 +117,6 @@ function initSkillFilters() {
           }, 300);
         }
       });
-    });
-  });
-}
-
-// Experience toggle functionality
-function initExperienceToggle() {
-  const toggleButtons = document.querySelectorAll('.toggle-details');
-
-  toggleButtons.forEach((button) => {
-    button.addEventListener('click', function () {
-      const details = this.nextElementSibling;
-      const isExpanded = this.getAttribute('aria-expanded') === 'true';
-
-      if (isExpanded) {
-        details.style.maxHeight = '0';
-        this.setAttribute('aria-expanded', 'false');
-        this.textContent = 'Show Details';
-      } else {
-        details.style.maxHeight = details.scrollHeight + 'px';
-        this.setAttribute('aria-expanded', 'true');
-        this.textContent = 'Hide Details';
-      }
     });
   });
 }
@@ -208,50 +179,6 @@ function initMobileMenu() {
       });
     });
   }
-}
-
-// Typing effect for the hero section
-function initTypingEffect() {
-  const typingElement = document.querySelector('.typing-text');
-  if (!typingElement) return;
-
-  const texts = [
-    'Software & AI Engineer',
-    'Agentic AI & Developer Tooling',
-    'Developer Platform Technical Lead',
-    'Solution & Program Architect',
-  ];
-
-  let textIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-
-  function typeText() {
-    const currentText = texts[textIndex];
-
-    if (isDeleting) {
-      typingElement.textContent = currentText.substring(0, charIndex - 1);
-      charIndex--;
-    } else {
-      typingElement.textContent = currentText.substring(0, charIndex + 1);
-      charIndex++;
-    }
-
-    let typeSpeed = isDeleting ? 50 : 100;
-
-    if (!isDeleting && charIndex === currentText.length) {
-      typeSpeed = 2000;
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      textIndex = (textIndex + 1) % texts.length;
-      typeSpeed = 500;
-    }
-
-    setTimeout(typeText, typeSpeed);
-  }
-
-  typeText();
 }
 
 // Print the whole resume: open every collapsed <details> for printing, then put them back.

@@ -62,6 +62,18 @@ test('the CSS and JavaScript from this site load', async ({ page }) => {
   await expect(page.locator('button.back-to-top')).toHaveCount(1);
 });
 
+test('sections reveal as they scroll into view', async ({ page }) => {
+  await open(page);
+  for (const { id } of SECTIONS) {
+    const section = page.locator(`section#${id}`);
+    await expect(section, `#${id} is tagged for scroll-reveal`).toHaveClass(/\bfade-in\b/);
+    await section.scrollIntoViewIfNeeded();
+    await expect(section, `#${id} revealed after scrolling`).toHaveClass(/\bvisible\b/);
+  }
+  await settle(page);
+  expect(await page.locator('section#contact').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+});
+
 test('every in-page link points at an element that exists', async ({ page }) => {
   await open(page);
   const hrefs = await page.$$eval('a[href^="#"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
@@ -140,11 +152,6 @@ test('interactive bits work without errors', async ({ page }) => {
     await expect(more).toHaveAttribute('aria-expanded', 'true');
     await more.click();
     await expect(more).toHaveAttribute('aria-expanded', 'false');
-  }
-  const toggle = page.locator('.toggle-details').first();
-  if (await toggle.count()) {
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   }
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(page.locator(BACK_TO_TOP)).toHaveClass(/visible/);
