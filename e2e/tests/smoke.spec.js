@@ -157,6 +157,18 @@ test('interactive bits work without errors', async ({ page }) => {
   await expect(page.locator(BACK_TO_TOP)).toHaveClass(/visible/);
 });
 
+// Checks what the reader sees, not just the class: a stylesheet rule keyed to a class script.js never sets would
+// leave the button hidden while a class-only check still passes.
+test('back-to-top button appears after scrolling and hides at the top', async ({ page }) => {
+  await open(page);
+  const button = page.locator(`button${BACK_TO_TOP}.back-to-top`);
+  await expect(button).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await expect(button).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(button).toBeHidden();
+});
+
 test('print view renders', async ({ page }) => {
   await open(page);
   await page.emulateMedia({ media: 'print' });
