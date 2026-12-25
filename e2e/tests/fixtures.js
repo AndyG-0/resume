@@ -4,7 +4,9 @@
 //   suite never depends on an outside service and still works where the preview network has no internet access.
 // - Console errors, uncaught page errors and failed same-origin requests are collected; `expectCleanPage()` fails
 //   the test if there were any.
+// - With COVERAGE=1, the JS coverage of script.js is recorded for every test (see ../lib/coverage.js).
 const base = require('@playwright/test');
+const coverage = require('../lib/coverage');
 
 const STUB_TYPES = { stylesheet: 'text/css', script: 'text/javascript', font: 'font/woff2' };
 
@@ -35,6 +37,18 @@ const test = base.test.extend({
       });
 
       await use(problems);
+    },
+    { auto: true },
+  ],
+
+  // Only with COVERAGE=1, and only in Chromium (the one browser with a coverage API): record which parts of
+  // script.js this test ran. Started before the test body, so the code that runs on page load is counted too.
+  jsCoverage: [
+    async ({ page, browserName }, use, testInfo) => {
+      if (!coverage.ENABLED || browserName !== 'chromium') return use(undefined);
+      await page.coverage.startJSCoverage({ resetOnNavigation: false });
+      await use(undefined);
+      coverage.saveRaw(`${testInfo.testId}-${testInfo.retry}`, await page.coverage.stopJSCoverage());
     },
     { auto: true },
   ],

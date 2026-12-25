@@ -68,6 +68,18 @@ cd e2e && npm ci && npx playwright install chromium
 BASE_URL=http://localhost:8000 npx playwright test
 ```
 
+To see how much of `script.js` the suite runs, add `COVERAGE=1` (Chromium only; no extra dependencies):
+
+```bash
+./dev.sh &                     # the unminified script.js, so line numbers match the source
+cd e2e && BASE_URL=http://localhost:8000 npm run coverage
+```
+
+It prints byte, line and function coverage, the functions no test called and the lines that never ran, and writes
+them to `e2e/coverage/summary.txt` and `summary.json` (gitignored). Against the minified `dist/` the byte and
+function numbers still hold (the `init*` names survive minification), but every line number is 1. The summary logic
+in `e2e/lib/coverage.js` has unit tests in the root `npm test`.
+
 Or the way the runner does, with Docker:
 
 ```bash
