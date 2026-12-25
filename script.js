@@ -3,13 +3,12 @@ document.addEventListener('DOMContentLoaded', function () {
   // Initialize all features in proper order
   initNavigation();
   initSkillFilters();
-  initExperienceToggle();
   initEarlierExperience();
   initAnimations();
   initScrollEffects();
   initBackToTop();
+  initScrollState();
   initMobileMenu();
-  initTypingEffect();
   initPrintExpand();
 });
 
@@ -17,15 +16,6 @@ document.addEventListener('DOMContentLoaded', function () {
 function initNavigation() {
   const navbar = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-link');
-
-  // Handle scroll effects on navbar
-  window.addEventListener('scroll', function () {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  });
 
   // Smooth scrolling for navigation links
   navLinks.forEach((link) => {
@@ -45,6 +35,21 @@ function initNavigation() {
   });
 }
 
+// One passive scroll listener: shades the navbar and shows the back-to-top button.
+function initScrollState() {
+  const navbar = document.getElementById('navbar');
+  const backToTopBtn = document.getElementById('backToTop');
+
+  function update() {
+    const y = window.scrollY;
+    navbar?.classList.toggle('scrolled', y > 50);
+    backToTopBtn?.classList.toggle('visible', y > 300);
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
 // Initialize scroll effects and animations
 function initScrollEffects() {
   const observerOptions = {
@@ -60,8 +65,8 @@ function initScrollEffects() {
     });
   }, observerOptions);
 
-  // Observe all elements with animation classes
-  const animatedElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in');
+  // Observe all elements with the scroll-reveal class
+  const animatedElements = document.querySelectorAll('.fade-in');
   animatedElements.forEach((el) => observer.observe(el));
 }
 
@@ -87,14 +92,9 @@ function initAnimations() {
   skillItems.forEach((item) => {
     item.classList.add('fade-in');
   });
-
-  const experienceItems = document.querySelectorAll('.experience-item');
-  experienceItems.forEach((item) => {
-    item.classList.add('slide-in-left');
-  });
 }
 
-// Skills filter functionality
+// Skills filter functionality. Shows or hides categories at once, so quick successive clicks can't race.
 function initSkillFilters() {
   const filterButtons = document.querySelectorAll('.filter-btn');
   /** @type {NodeListOf<HTMLElement>} */
@@ -112,40 +112,8 @@ function initSkillFilters() {
 
       // Filter skills
       skillCategories.forEach((category) => {
-        if (filter === 'all' || category.dataset.category === filter) {
-          category.style.display = 'block';
-          setTimeout(() => {
-            category.classList.add('visible');
-          }, 50);
-        } else {
-          category.classList.remove('visible');
-          setTimeout(() => {
-            category.style.display = 'none';
-          }, 300);
-        }
+        category.hidden = !(filter === 'all' || category.dataset.category === filter);
       });
-    });
-  });
-}
-
-// Experience toggle functionality
-function initExperienceToggle() {
-  const toggleButtons = document.querySelectorAll('.toggle-details');
-
-  toggleButtons.forEach((button) => {
-    button.addEventListener('click', function () {
-      const details = this.nextElementSibling;
-      const isExpanded = this.getAttribute('aria-expanded') === 'true';
-
-      if (isExpanded) {
-        details.style.maxHeight = '0';
-        this.setAttribute('aria-expanded', 'false');
-        this.textContent = 'Show Details';
-      } else {
-        details.style.maxHeight = details.scrollHeight + 'px';
-        this.setAttribute('aria-expanded', 'true');
-        this.textContent = 'Hide Details';
-      }
     });
   });
 }
@@ -165,21 +133,11 @@ function initEarlierExperience() {
   });
 }
 
-// Back to top functionality
+// Back to top: initScrollState() shows the button; clicking it scrolls to the top.
 function initBackToTop() {
   const backToTopBtn = document.getElementById('backToTop');
   if (!backToTopBtn) return;
 
-  // Show/hide based on scroll position
-  window.addEventListener('scroll', function () {
-    if (window.scrollY > 300) {
-      backToTopBtn.classList.add('visible');
-    } else {
-      backToTopBtn.classList.remove('visible');
-    }
-  });
-
-  // Scroll to top when clicked
   backToTopBtn.addEventListener('click', function () {
     window.scrollTo({
       top: 0,
@@ -208,50 +166,6 @@ function initMobileMenu() {
       });
     });
   }
-}
-
-// Typing effect for the hero section
-function initTypingEffect() {
-  const typingElement = document.querySelector('.typing-text');
-  if (!typingElement) return;
-
-  const texts = [
-    'Software & AI Engineer',
-    'Agentic AI & Developer Tooling',
-    'Developer Platform Technical Lead',
-    'Solution & Program Architect',
-  ];
-
-  let textIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-
-  function typeText() {
-    const currentText = texts[textIndex];
-
-    if (isDeleting) {
-      typingElement.textContent = currentText.substring(0, charIndex - 1);
-      charIndex--;
-    } else {
-      typingElement.textContent = currentText.substring(0, charIndex + 1);
-      charIndex++;
-    }
-
-    let typeSpeed = isDeleting ? 50 : 100;
-
-    if (!isDeleting && charIndex === currentText.length) {
-      typeSpeed = 2000;
-      isDeleting = true;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      textIndex = (textIndex + 1) % texts.length;
-      typeSpeed = 500;
-    }
-
-    setTimeout(typeText, typeSpeed);
-  }
-
-  typeText();
 }
 
 // Print the whole resume: open every collapsed <details> for printing, then put them back.

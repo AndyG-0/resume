@@ -141,13 +141,29 @@ test('interactive bits work without errors', async ({ page }) => {
     await more.click();
     await expect(more).toHaveAttribute('aria-expanded', 'false');
   }
-  const toggle = page.locator('.toggle-details').first();
-  if (await toggle.count()) {
-    await toggle.click();
-    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  }
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(page.locator(BACK_TO_TOP)).toHaveClass(/visible/);
+});
+
+// A category filter followed quickly by "All Skills" must leave every category shown (no delayed hide wins).
+test('skill filter then All Skills shows every category', async ({ page }) => {
+  await open(page);
+  const categories = page.locator('.skill-category');
+  const total = await categories.count();
+  expect(total).toBeGreaterThan(1);
+  await page.evaluate(() => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    /** @type {HTMLElement} */ (buttons[1]).click();
+    /** @type {HTMLElement} */ (document.querySelector('.filter-btn[data-filter="all"]')).click();
+  });
+  await page.waitForTimeout(500);
+  for (let i = 0; i < total; i++) await expect(categories.nth(i)).toBeVisible();
+
+  const first = page.locator('.filter-btn').nth(1);
+  const only = await first.getAttribute('data-filter');
+  await first.click();
+  await expect(page.locator(`.skill-category[data-category="${only}"]`)).toBeVisible();
+  await expect(page.locator(`.skill-category:not([data-category="${only}"])`).first()).toBeHidden();
 });
 
 test('print view renders', async ({ page }) => {
