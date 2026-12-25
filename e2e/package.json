@@ -3,7 +3,8 @@
   "private": true,
   "description": "Smoke tests for the resume site, run against a preview copy (see Preview copies in the README)",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "coverage": "COVERAGE=1 playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1"

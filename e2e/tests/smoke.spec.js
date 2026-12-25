@@ -62,6 +62,18 @@ test('the CSS and JavaScript from this site load', async ({ page }) => {
   await expect(page.locator('button.back-to-top')).toHaveCount(1);
 });
 
+test('sections reveal as they scroll into view', async ({ page }) => {
+  await open(page);
+  for (const { id } of SECTIONS) {
+    const section = page.locator(`section#${id}`);
+    await expect(section, `#${id} is tagged for scroll-reveal`).toHaveClass(/\bfade-in\b/);
+    await section.scrollIntoViewIfNeeded();
+    await expect(section, `#${id} revealed after scrolling`).toHaveClass(/\bvisible\b/);
+  }
+  await settle(page);
+  expect(await page.locator('section#contact').evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+});
+
 test('every in-page link points at an element that exists', async ({ page }) => {
   await open(page);
   const hrefs = await page.$$eval('a[href^="#"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
@@ -145,25 +157,16 @@ test('interactive bits work without errors', async ({ page }) => {
   await expect(page.locator(BACK_TO_TOP)).toHaveClass(/visible/);
 });
 
-// A category filter followed quickly by "All Skills" must leave every category shown (no delayed hide wins).
-test('skill filter then All Skills shows every category', async ({ page }) => {
+// Checks what the reader sees, not just the class: a stylesheet rule keyed to a class script.js never sets would
+// leave the button hidden while a class-only check still passes.
+test('back-to-top button appears after scrolling and hides at the top', async ({ page }) => {
   await open(page);
-  const categories = page.locator('.skill-category');
-  const total = await categories.count();
-  expect(total).toBeGreaterThan(1);
-  await page.evaluate(() => {
-    const buttons = document.querySelectorAll('.filter-btn');
-    /** @type {HTMLElement} */ (buttons[1]).click();
-    /** @type {HTMLElement} */ (document.querySelector('.filter-btn[data-filter="all"]')).click();
-  });
-  await page.waitForTimeout(500);
-  for (let i = 0; i < total; i++) await expect(categories.nth(i)).toBeVisible();
-
-  const first = page.locator('.filter-btn').nth(1);
-  const only = await first.getAttribute('data-filter');
-  await first.click();
-  await expect(page.locator(`.skill-category[data-category="${only}"]`)).toBeVisible();
-  await expect(page.locator(`.skill-category:not([data-category="${only}"])`).first()).toBeHidden();
+  const button = page.locator(`button${BACK_TO_TOP}.back-to-top`);
+  await expect(button).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await expect(button).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(button).toBeHidden();
 });
 
 test('print view renders', async ({ page }) => {
@@ -206,6 +209,27 @@ test('reduced motion shows every section without scrolling', async ({ page }) =>
   await settle(page);
   const opacity = await page.locator('section#contact').evaluate((el) => getComputedStyle(el).opacity);
   expect(opacity).toBe('1');
+});
+
+// A category filter followed quickly by "All Skills" must leave every category shown (no delayed hide wins).
+test('skill filter then All Skills shows every category', async ({ page }) => {
+  await open(page);
+  const categories = page.locator('.skill-category');
+  const total = await categories.count();
+  expect(total).toBeGreaterThan(1);
+  await page.evaluate(() => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    /** @type {HTMLElement} */ (buttons[1]).click();
+    /** @type {HTMLElement} */ (document.querySelector('.filter-btn[data-filter="all"]')).click();
+  });
+  await page.waitForTimeout(500);
+  for (let i = 0; i < total; i++) await expect(categories.nth(i)).toBeVisible();
+
+  const first = page.locator('.filter-btn').nth(1);
+  const only = await first.getAttribute('data-filter');
+  await first.click();
+  await expect(page.locator(`.skill-category[data-category="${only}"]`)).toBeVisible();
+  await expect(page.locator(`.skill-category:not([data-category="${only}"])`).first()).toBeHidden();
 });
 
 test.describe('on a phone', () => {
