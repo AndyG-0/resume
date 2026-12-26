@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initAnimations();
   initScrollEffects();
   initBackToTop();
+  initScrollState();
   initMobileMenu();
   initPrintExpand();
 });
@@ -15,15 +16,6 @@ document.addEventListener('DOMContentLoaded', function () {
 function initNavigation() {
   const navbar = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-link');
-
-  // Handle scroll effects on navbar
-  window.addEventListener('scroll', function () {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  });
 
   // Smooth scrolling for navigation links
   navLinks.forEach((link) => {
@@ -41,6 +33,21 @@ function initNavigation() {
       }
     });
   });
+}
+
+// One passive scroll listener: shades the navbar and shows the back-to-top button.
+function initScrollState() {
+  const navbar = document.getElementById('navbar');
+  const backToTopBtn = document.getElementById('backToTop');
+
+  function update() {
+    const y = window.scrollY;
+    navbar?.classList.toggle('scrolled', y > 50);
+    backToTopBtn?.classList.toggle('visible', y > 300);
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 }
 
 // Initialize scroll effects and animations
@@ -87,7 +94,7 @@ function initAnimations() {
   });
 }
 
-// Skills filter functionality
+// Skills filter functionality. Shows or hides categories at once, so quick successive clicks can't race.
 function initSkillFilters() {
   const filterButtons = document.querySelectorAll('.filter-btn');
   /** @type {NodeListOf<HTMLElement>} */
@@ -105,17 +112,7 @@ function initSkillFilters() {
 
       // Filter skills
       skillCategories.forEach((category) => {
-        if (filter === 'all' || category.dataset.category === filter) {
-          category.style.display = 'block';
-          setTimeout(() => {
-            category.classList.add('visible');
-          }, 50);
-        } else {
-          category.classList.remove('visible');
-          setTimeout(() => {
-            category.style.display = 'none';
-          }, 300);
-        }
+        category.hidden = !(filter === 'all' || category.dataset.category === filter);
       });
     });
   });
@@ -136,21 +133,11 @@ function initEarlierExperience() {
   });
 }
 
-// Back to top functionality
+// Back to top: initScrollState() shows the button; clicking it scrolls to the top.
 function initBackToTop() {
   const backToTopBtn = document.getElementById('backToTop');
   if (!backToTopBtn) return;
 
-  // Show/hide based on scroll position
-  window.addEventListener('scroll', function () {
-    if (window.scrollY > 300) {
-      backToTopBtn.classList.add('visible');
-    } else {
-      backToTopBtn.classList.remove('visible');
-    }
-  });
-
-  // Scroll to top when clicked
   backToTopBtn.addEventListener('click', function () {
     window.scrollTo({
       top: 0,

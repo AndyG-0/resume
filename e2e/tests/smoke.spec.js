@@ -211,6 +211,27 @@ test('reduced motion shows every section without scrolling', async ({ page }) =>
   expect(opacity).toBe('1');
 });
 
+// A category filter followed quickly by "All Skills" must leave every category shown (no delayed hide wins).
+test('skill filter then All Skills shows every category', async ({ page }) => {
+  await open(page);
+  const categories = page.locator('.skill-category');
+  const total = await categories.count();
+  expect(total).toBeGreaterThan(1);
+  await page.evaluate(() => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    /** @type {HTMLElement} */ (buttons[1]).click();
+    /** @type {HTMLElement} */ (document.querySelector('.filter-btn[data-filter="all"]')).click();
+  });
+  await page.waitForTimeout(500);
+  for (let i = 0; i < total; i++) await expect(categories.nth(i)).toBeVisible();
+
+  const first = page.locator('.filter-btn').nth(1);
+  const only = await first.getAttribute('data-filter');
+  await first.click();
+  await expect(page.locator(`.skill-category[data-category="${only}"]`)).toBeVisible();
+  await expect(page.locator(`.skill-category:not([data-category="${only}"])`).first()).toBeHidden();
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 
