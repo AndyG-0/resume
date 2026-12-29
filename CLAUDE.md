@@ -59,6 +59,8 @@ BASE_URL=http://localhost:8000 npm run coverage   # also JS coverage of script.j
 - `e2e/` is linted and formatted but not type-checked (`tsconfig.json` includes only `script.js` and `scripts/`).
 - `@playwright/test` in `e2e/package.json` and the image tag in `e2e/Dockerfile` must move together, by hand
   (Dependabot ignores both).
+- The `node:22-alpine@sha256:…` pin in the `Dockerfile` is repeated in `.github/workflows/edge.yml` (its test job).
+  Dependabot only bumps the Dockerfile; `scripts/image-pins.test.js` fails until edge.yml is updated to match.
 - The sitemap's `<lastmod>` is the build date; set `SOURCE_DATE_EPOCH` to pin it (deploy uses the commit date).
 - terser keeps top-level function names (`init*`) in `dist/script.js`, so coverage by function name also works on the
   minified build; line numbers do not.
