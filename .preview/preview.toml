@@ -13,3 +13,9 @@ e2e_timeout_s = 300            # the suite takes well under a minute; the rest i
 [expose.site]
 port = 8080
 health_path = "/"
+
+# Edge copy: the server runs this image's :edge tag with compose.yaml (e2e left out). The image is the root
+# Dockerfile as is: no build arguments, no seed, no settings. No workflow pushes it yet: the release workflow
+# (claude-queue#251) must publish the Dockerfile under this name before edge_ports is set in repos.toml.
+[edge]
+site = "ghcr.io/andyg-0/resume"
