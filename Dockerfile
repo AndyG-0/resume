@@ -14,4 +14,7 @@ RUN npm run build
 # Stage 2 serves dist/ with nginx as a non-root user (uid 101) on port 8080.
 FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 COPY --from=build /src/dist/ /usr/share/nginx/html/
+# The base already runs as uid 101 (user nginx); stated here so the image doesn't silently go back to root if the
+# base ever changes. Numeric, so runtimes that require a non-root uid can check it without reading /etc/passwd.
+USER 101
 EXPOSE 8080
