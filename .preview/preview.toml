@@ -14,6 +14,8 @@ e2e_timeout_s = 300            # the suite takes well under a minute; the rest i
 port = 8080
 health_path = "/"
 
-# Images the server's edge copy pulls (`:edge`), pushed by .github/workflows/edge.yml on every push to main.
+# Edge copy: the server runs this image's :edge tag with compose.yaml (e2e left out). The image is the root
+# Dockerfile as is: no build arguments, no seed, no settings. .github/workflows/edge.yml pushes it (:edge and
+# :sha-<commit>) on every push to main.
 [edge]
 site = "ghcr.io/andyg-0/resume"
