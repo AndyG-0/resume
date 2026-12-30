@@ -1,0 +1,73 @@
+# Edge release: the `release` item in claude-queue's STANDARDS.md.
+#
+# Every push to main runs the checks (lint, format, types, unit tests), then builds the site image (root
+# Dockerfile: `npm run build`, served by non-root nginx on 8080) and pushes ghcr.io/<owner>/resume:edge and
+# :sha-<commit>. The server's edge copy pulls `:edge` within minutes and goes back to the last good image if the new
+# one fails its health check. Version tags (v1.2.3) are a separate, manual release; this workflow never touches
+# `latest`. GitHub Pages is unchanged: deploy.yml still publishes the site.
+#
+# The only action is actions/checkout, `packages: write` is the only write and only on push to main, and the token
+# is passed through `env`, never on a command line. The image is named in .preview/preview.toml under [edge].
+name: Edge release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: edge-release
+  cancel-in-progress: true # a newer merge replaces an edge build still in progress
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Same checks as ci.yml, in the Dockerfile's pinned Node image (no setup-node action needed).
+      - name: Lint, format, types, unit tests
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src \
+            node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 \
+            sh -c 'npm ci --no-audit --no-fund && npm run check'
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - image: resume # ghcr.io/<owner>/resume, the `site` service in .preview/compose.yaml
+            context: .
+            dockerfile: Dockerfile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Log in to ghcr.io
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Build and push
+        env:
+          IMAGE: ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}
+          CONTEXT: ${{ matrix.context }}
+          DOCKERFILE: ${{ matrix.dockerfile }}
+        run: |
+          image="${IMAGE,,}"
+          docker buildx build --push --platform linux/amd64 \
+            --file "$DOCKERFILE" \
+            --tag "$image:edge" --tag "$image:sha-${GITHUB_SHA::12}" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            "$CONTEXT"

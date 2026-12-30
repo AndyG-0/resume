@@ -60,5 +60,3 @@ HTML validation, then the e2e suite against `dist/` served by `python3 -m http.s
 - Without JavaScript the earlier roles stay hidden on screen: `.timeline-hidden` is `display: none` until
   `initEarlierExperience` adds `show`.
 - `initNavigation` assumes `#navbar` exists (no early return), unlike the other `init*` functions.
-- No container image is published yet; the `[edge]` contract in `.preview/preview.toml` names the image a release
-  workflow is expected to push.
