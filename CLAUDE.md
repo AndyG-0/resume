@@ -34,6 +34,8 @@ BASE_URL=http://localhost:8000 npm run coverage   # also JS coverage of script.j
 - `script.js`: progressive enhancement only. One `DOMContentLoaded` handler calls an `init*` function per feature.
 - `scripts/seo-files.js`: build step that writes `robots.txt` and `sitemap.xml`; tests in
   `scripts/seo-files.test.js`.
+- `scripts/release.sh`: promotes the `edge` tag and its `:sha-<commit>` image to `stable` (run by
+  `.github/workflows/promote.yml`); kept verbatim from claude-queue's template.
 - `e2e/`: Playwright suite (`tests/smoke.spec.js`, shared fixtures in `tests/fixtures.js`) and the coverage helper
   (`lib/coverage.js`, unit-tested by `lib/coverage.test.js` in the root `npm test`). Own `package.json`.
 - `Dockerfile`: builds `dist/` and serves it with nginx-unprivileged on port 8080, as uid 101.
