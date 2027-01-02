@@ -1,13 +1,15 @@
 # Edge release: the `release` item in claude-queue's STANDARDS.md.
 #
 # Every push to main runs the checks (lint, format, types, unit tests), then builds the site image (root
-# Dockerfile: `npm run build`, served by non-root nginx on 8080) and pushes ghcr.io/<owner>/resume:edge and
-# :sha-<commit>. The server's edge copy pulls `:edge` within minutes and goes back to the last good image if the new
-# one fails its health check. Version tags (v1.2.3) are a separate, manual release; this workflow never touches
-# `latest`. GitHub Pages is unchanged: deploy.yml still publishes the site.
+# Dockerfile: `npm run build`, served by non-root nginx on 8080), pushes ghcr.io/<owner>/resume:edge and
+# :sha-<commit>, and last moves the git tag `edge` to the commit. The server's edge copy pulls `:edge` within
+# minutes and goes back to the last good image if the new one fails its health check. `stable` is never built here:
+# .github/workflows/promote.yml promotes the `:sha-<commit>` image and the commit tagged `edge`, without a rebuild.
+# GitHub Pages is unchanged: deploy.yml still publishes the site.
 #
-# The only action is actions/checkout, `packages: write` is the only write and only on push to main, and the token
-# is passed through `env`, never on a command line. The image is named in .preview/preview.toml under [edge].
+# The only action is actions/checkout, `packages: write` (publish) and `contents: write` (tag-edge) are the only
+# writes and only on push to main, and the token is passed through `env`, never on a command line. The image is
+# named in .preview/preview.toml under [edge].
 name: Edge release
 
 on:
@@ -16,7 +18,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 concurrency:
   group: edge-release
@@ -41,6 +42,9 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
     strategy:
       fail-fast: true
       matrix:
@@ -71,3 +75,16 @@ jobs:
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             "$CONTEXT"
+
+  tag-edge:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # move the `edge` tag
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Move the edge tag
+        run: |
+          git tag -f edge "$GITHUB_SHA"
+          git push --force origin refs/tags/edge

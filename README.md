@@ -35,9 +35,14 @@ To make `git blame` skip the bulk Prettier reformat: `git config blame.ignoreRev
 - `.github/workflows/ci.yml` runs on every pull request and push to `main`: lint, format check, type check, unit
   tests, build, HTML validation, then the e2e smoke suite against the built `dist/`.
 - `.github/workflows/deploy.yml` builds `main` the same way and publishes `dist/` to GitHub Pages.
-- `.github/workflows/edge.yml` runs on every push to `main`: `npm run check`, then builds the root `Dockerfile` for
-  `linux/amd64` and pushes `ghcr.io/andyg-0/resume:edge` and `:sha-<commit>` with only `GITHUB_TOKEN`. The
-  homelab's edge copy pulls `:edge` (named under `[edge]` in `.preview/preview.toml`). It never pushes `latest`.
+- `.github/workflows/edge.yml` runs on every push to `main`: `npm run check`, builds the root `Dockerfile` for
+  `linux/amd64` and pushes `ghcr.io/andyg-0/resume:edge` and `:sha-<commit>` with only `GITHUB_TOKEN`, then moves
+  the git tag `edge` to the commit. The homelab's edge copy pulls `:edge` (named under `[edge]` in
+  `.preview/preview.toml`). It never pushes `latest`, `test`, `stable` or version tags.
+- `.github/workflows/promote.yml` runs `scripts/release.sh` manually (`workflow_dispatch`, or
+  `gh workflow run promote.yml -f channel=stable`) to promote the `edge` commit and its `:sha-<commit>` image
+  directly to `stable` (no test channel): creates a `vX.Y.Z` GitHub release with generated notes, retags the image
+  `:stable`, `:vX.Y.Z` and `:latest`, and moves the git tag `stable`. Never rebuilds.
 - Dependabot opens weekly grouped updates for npm and GitHub Actions. The Playwright version is held back:
   `e2e/package.json` and the image in `e2e/Dockerfile` have to move together, by hand.
 

@@ -42,7 +42,8 @@ HTML validation, then the e2e suite against `dist/` served by `python3 -m http.s
 - `script.js` stays a classic script with no imports and no dependencies, so the build stays a plain minify.
 - Build tooling (`scripts/`, devDependencies) never ships to the browser.
 - Tests never depend on outside services: the e2e fixtures answer every cross-origin request with an empty stub.
-- `deploy.yml` holds the only write permissions (`pages`, `id-token`); other automation goes in separate workflows.
+- Only `deploy.yml` (`pages`, `id-token`), `edge.yml` (`packages`, `contents` on push to `main`) and `promote.yml`
+  (`contents`, `packages` on manual `workflow_dispatch` on `main`) hold write permissions.
 
 ## Non-obvious choices
 
